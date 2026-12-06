@@ -1,2 +1,2 @@
 # tugas-ubai
-Tugas Web M Ubai Daffa Mashadi 12 TKJ 2
+Tugas Web M Ubai Daffa 12 TKJ 2

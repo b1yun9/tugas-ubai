@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventaris Lab Komputer Ubai | 12 TKJ 2</title>
+  <meta name="description"
+    content="Sistem inventaris perangkat Lab Komputer Ubai - kelola alat, IP address, dan lokasi rak.">
+  <link rel="icon" type="image/png" href="images/logo-ubai.png">
+  <link rel="apple-touch-icon" href="images/logo-ubai.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <script>
+    (() => {
+      const t = localStorage.getItem('inv-lab-theme') || 'light';
+      if (t === 'dark') document.documentElement.dataset.theme = 'dark';
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css?v=15">
+</head>
+
+<body class="preloading">
+  <div class="preloader" id="preloader" role="status" aria-live="polite" aria-label="Memuat halaman">
+    <div class="preloader-box">
+      <div class="preloader-ring">
+        <span class="ring-spin"></span>
+        <span class="ring-spin ring-spin-2"></span>
+        <img src="images/logo-ubai.png" alt="Logo Lab Komputer Ubai" class="preloader-logo"
+          onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+        <i class="bi bi-hdd-network-fill preloader-fallback" hidden></i>
+      </div>
+      <h2 class="preloader-title">Lab Komputer Ubai</h2>
+      <p class="preloader-sub" id="preloaderText">Menyiapkan inventaris perangkat...</p>
+      <div class="preloader-bar"><span class="preloader-fill" id="preloaderFill"></span></div>
+      <span class="preloader-pct" id="preloaderPct">0%</span>
+    </div>
+  </div>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-ico">
+        <img src="images/logo-ubai.png" alt="Logo Lab Komputer Ubai"
+          onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+        <i class="bi bi-hdd-network-fill" hidden></i>
+      </span>
+      <div>
+        <h1 id="labName">Lab Komputer Ubai</h1>
+        <p>Inventaris Perangkat &middot; 12 TKJ 2</p>
+      </div>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="headActions"><i
+        class="bi bi-list"></i></button>
+    <nav class="head-actions" id="headActions">
+      <button class="btn btn-ghost btn-theme" id="btnTheme" type="button" title="Ganti tema terang/gelap"
+        aria-pressed="false"><i class="bi bi-moon-stars-fill"></i> <span>Mode Gelap</span></button>
+      <button class="btn btn-ghost" id="btnCsv" title="Export data ke CSV"><i class="bi bi-filetype-csv"></i>
+        <span>Export CSV</span></button>
+      <button class="btn btn-danger" id="btnReset" title="Reset data ke data.json"><i
+          class="bi bi-arrow-counterclockwise"></i> <span>Reset Data</span></button>
+      <button class="btn btn-primary" id="btnAdd"><i class="bi bi-plus-lg"></i> <span>Tambah Alat</span></button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="layout">
+      <aside class="sidebar" id="sidebar" aria-label="Filter Samping">
+        <div class="side-head">
+          <h2><i class="bi bi-funnel-fill"></i> Filter</h2>
+          <button class="icon-btn" id="btnSideClose" type="button" aria-label="Tutup filter"><i
+              class="bi bi-x-lg"></i></button>
+        </div>
+        <div class="side-group">
+          <p class="side-title">Kategori</p>
+          <div class="side-list" id="sideKat"></div>
+        </div>
+        <div class="side-group">
+          <p class="side-title">Kondisi</p>
+          <div class="side-list" id="sideKon"></div>
+        </div>
+      </aside>
+
+      <div class="content">
+        <section class="stats" aria-label="Statistik">
+          <button type="button" class="stat" data-stat=""><i class="bi bi-box-seam"></i>
+            <div><b id="stTotal">0</b><span>Total Alat</span></div>
+          </button>
+          <button type="button" class="stat ok" data-stat="Baik"><i class="bi bi-check-circle-fill"></i>
+            <div><b id="stBaik">0</b><span>Kondisi Baik</span></div>
+          </button>
+          <button type="button" class="stat warn" data-stat="Perbaikan"><i class="bi bi-tools"></i>
+            <div><b id="stPerbaikan">0</b><span>Perbaikan</span></div>
+          </button>
+          <button type="button" class="stat bad" data-stat="Rusak"><i class="bi bi-x-octagon-fill"></i>
+            <div><b id="stRusak">0</b><span>Rusak</span></div>
+          </button>
+        </section>
+
+        <section class="filters">
+          <button class="btn btn-ghost side-toggle" id="btnSidebar" type="button" aria-controls="sidebar"
+            aria-expanded="false"><i class="bi bi-layout-sidebar"></i> <span>Filter</span></button>
+          <div class="search"><i class="bi bi-search"></i><input id="q" type="search"
+              placeholder="Cari nama, IP, atau rak..."></div>
+          <select id="fKat"></select>
+          <select id="fKon">
+            <option value="">Semua Kondisi</option>
+            <option>Baik</option>
+            <option>Perbaikan</option>
+            <option>Rusak</option>
+          </select>
+        </section>
+
+        <section class="grid" id="grid" aria-live="polite"></section>
+        <div class="empty" id="empty" hidden>
+          <i class="bi bi-inboxes"></i>
+          <p>Tidak ada perangkat ditemukan.</p>
+          <button type="button" class="btn btn-ghost" id="btnClearFilter"><i class="bi bi-arrow-counterclockwise"></i>
+            Reset Filter</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h2 id="drawerTitle"><i class="bi bi-pc-display"></i> Tambah Alat</h2>
+      <button class="icon-btn" id="btnClose" aria-label="Tutup"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <form id="form" autocomplete="off">
+      <input type="hidden" id="fId">
+      <label>Nama Alat <input id="fNama" required maxlength="60" placeholder="mis. MikroTik hAP ac2"></label>
+      <label>Kategori <select id="fKategori" required></select></label>
+      <label>Kondisi
+        <select id="fKondisi" required>
+          <option>Baik</option>
+          <option>Perbaikan</option>
+          <option>Rusak</option>
+        </select>
+      </label>
+      <label><span><i class="bi bi-ethernet"></i> IP Address / Subnet</span>
+        <input id="fIp" maxlength="40" placeholder="192.168.10.1/24"></label>
+      <label><span><i class="bi bi-bookshelf"></i> Nomor Rak / Meja</span>
+        <input id="fRak" required maxlength="30" placeholder="Rak A-1 / Meja 4"></label>
+      <div class="drawer-foot">
+        <button type="button" class="btn btn-ghost" id="btnCancel">Batal</button>
+        <button type="submit" class="btn btn-primary"><i class="bi bi-save2"></i> Simpan</button>
+      </div>
+    </form>
+  </aside>
+
+  <div class="modal-backdrop" id="confirmModal" hidden>
+    <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle"
+      aria-describedby="confirmMsg">
+      <div class="modal-ico" id="confirmIcoWrap"><i class="bi bi-exclamation-triangle-fill" id="confirmIco"></i></div>
+      <h2 class="modal-title" id="confirmTitle">Konfirmasi</h2>
+      <p class="modal-msg" id="confirmMsg"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="confirmCancel">Batal</button>
+        <button type="button" class="btn btn-danger-solid" id="confirmOk"><i class="bi bi-check-lg"></i>
+          <span>Lanjutkan</span></button>
+      </div>
+    </div>
+  </div>
+
+  <button class="fab" id="btnAddFab" type="button" aria-label="Tambah Alat"><i class="bi bi-plus-lg"></i> <span>Tambah
+      Alat</span></button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <footer class="foot">Muhammad Ubai Daffa &middot; 12 TKJ 2 &middot; Absen 23</footer>
+  <script src="script.js?v=14"></script>
+</body>
+
+</html>

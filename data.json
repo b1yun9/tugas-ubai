@@ -1,0 +1,134 @@
+{
+  "lab": "Lab Komputer Ubai",
+  "categories": [
+    "PC / Komputer",
+    "Router",
+    "Switch",
+    "Access Point",
+    "Server",
+    "Kabel & Tools",
+    "Perangkat Lain"
+  ],
+  "items": [
+    {
+      "id": 1,
+      "nama": "PC Client 01",
+      "kategori": "PC / Komputer",
+      "kondisi": "Baik",
+      "ip": "192.168.10.11/24",
+      "rak": "Meja 1"
+    },
+    {
+      "id": 2,
+      "nama": "PC Client 02",
+      "kategori": "PC / Komputer",
+      "kondisi": "Baik",
+      "ip": "192.168.10.12/24",
+      "rak": "Meja 2"
+    },
+    {
+      "id": 3,
+      "nama": "PC Client 03",
+      "kategori": "PC / Komputer",
+      "kondisi": "Rusak",
+      "ip": "192.168.10.13/24",
+      "rak": "Meja 3"
+    },
+    {
+      "id": 4,
+      "nama": "PC Client 04",
+      "kategori": "PC / Komputer",
+      "kondisi": "Baik",
+      "ip": "192.168.10.14/24",
+      "rak": "Meja 4"
+    },
+    {
+      "id": 5,
+      "nama": "MikroTik RB951Ui",
+      "kategori": "Router",
+      "kondisi": "Baik",
+      "ip": "192.168.10.1/24",
+      "rak": "Rak A-1"
+    },
+    {
+      "id": 6,
+      "nama": "Cisco ISR 1941",
+      "kategori": "Router",
+      "kondisi": "Baik",
+      "ip": "192.168.30.1/24",
+      "rak": "Rak A-3"
+    },
+    {
+      "id": 7,
+      "nama": "Switch TP-Link 24 Port",
+      "kategori": "Switch",
+      "kondisi": "Baik",
+      "ip": "192.168.10.2/24",
+      "rak": "Rak A-2"
+    },
+    {
+      "id": 8,
+      "nama": "Cisco Catalyst 2960",
+      "kategori": "Switch",
+      "kondisi": "Perbaikan",
+      "ip": "192.168.30.2/24",
+      "rak": "Rak A-4"
+    },
+    {
+      "id": 9,
+      "nama": "Access Point Ubiquiti",
+      "kategori": "Access Point",
+      "kondisi": "Perbaikan",
+      "ip": "192.168.20.5/24",
+      "rak": "Rak B-1"
+    },
+    {
+      "id": 10,
+      "nama": "Access Point TP-Link EAP225",
+      "kategori": "Access Point",
+      "kondisi": "Baik",
+      "ip": "192.168.20.6/24",
+      "rak": "Rak B-2"
+    },
+    {
+      "id": 11,
+      "nama": "Server Proxmox",
+      "kategori": "Server",
+      "kondisi": "Baik",
+      "ip": "10.10.10.10/24",
+      "rak": "Rak C-1"
+    },
+    {
+      "id": 12,
+      "nama": "Server DNS & Web Debian",
+      "kategori": "Server",
+      "kondisi": "Baik",
+      "ip": "10.10.10.11/24",
+      "rak": "Rak C-2"
+    },
+    {
+      "id": 13,
+      "nama": "Crimping Tool & LAN Tester",
+      "kategori": "Kabel & Tools",
+      "kondisi": "Baik",
+      "ip": "-",
+      "rak": "Lemari 1"
+    },
+    {
+      "id": 14,
+      "nama": "Kabel UTP Cat6 (1 Roll)",
+      "kategori": "Kabel & Tools",
+      "kondisi": "Baik",
+      "ip": "-",
+      "rak": "Lemari 2"
+    },
+    {
+      "id": 15,
+      "nama": "Proyektor Epson",
+      "kategori": "Perangkat Lain",
+      "kondisi": "Rusak",
+      "ip": "-",
+      "rak": "Meja Guru"
+    }
+  ]
+}
